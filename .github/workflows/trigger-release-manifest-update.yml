@@ -30,7 +30,7 @@ on:
         type: string
 jobs:
   trigger:
-    runs-on: ubicloud-standard-2-arm
+    runs-on: ubuntu-latest-arm
     steps:
       - name: Debug Release Event
         run: |

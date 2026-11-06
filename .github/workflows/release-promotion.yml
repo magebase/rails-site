@@ -29,7 +29,7 @@ env:
 jobs:
   handle-release:
     name: Handle New Release
-    runs-on: ubicloud-standard-2-arm
+    runs-on: ubuntu-latest-arm
     if: github.event_name == 'release' && github.event.action == 'published'
 
     steps:
@@ -203,7 +203,7 @@ jobs:
           fi
   handle-pr-merge:
     name: Handle Promotion PR Merge
-    runs-on: ubicloud-standard-2-arm
+    runs-on: ubuntu-latest-arm
     if: github.event_name == 'pull_request' && github.event.action == 'closed' && github.event.pull_request.merged == true
 
     steps:
@@ -417,7 +417,7 @@ jobs:
 
   trigger-infra-workflow:
     name: Trigger Infrastructure Workflow
-    runs-on: ubicloud-standard-2-arm
+    runs-on: ubuntu-latest-arm
     needs: [handle-release]
     if: github.event_name == 'release' && github.event.action == 'published'
 

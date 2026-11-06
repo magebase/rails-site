@@ -81,7 +81,7 @@ env:
 jobs:
   semantic-release-dry-run:
     name: Semantic Release Dry Run
-    runs-on: ubicloud-standard-2-arm
+    runs-on: ubuntu-latest-arm
     if: success()
     outputs:
       new_release_published: ${{ steps.semantic.outputs.new_release_published }}
@@ -115,7 +115,7 @@ jobs:
 
   test:
     name: Run Comprehensive Tests
-    runs-on: ubicloud-standard-2-arm
+    runs-on: ubuntu-latest-arm
     needs: security
     if: success()
     services:
@@ -236,7 +236,7 @@ jobs:
 
   lint:
     name: Code Quality & Linting
-    runs-on: ubicloud-standard-2-arm
+    runs-on: ubuntu-latest-arm
     if: success()
 
     steps:
@@ -280,7 +280,7 @@ jobs:
 
   security:
     name: Security Audit & Scan
-    runs-on: ubicloud-standard-2-arm
+    runs-on: ubuntu-latest-arm
     needs: lint
     if: success()
 
@@ -312,7 +312,7 @@ jobs:
 
   build:
     name: Build Docker Image
-    runs-on: ubicloud-standard-2-arm
+    runs-on: ubuntu-latest-arm
     needs: semantic-release-dry-run
     if: success()
     outputs:
@@ -420,7 +420,7 @@ jobs:
           fi
   security-scan:
     name: Container Security Scan
-    runs-on: ubicloud-standard-2-arm
+    runs-on: ubuntu-latest-arm
     needs: build
     if: success()
 
@@ -541,7 +541,7 @@ jobs:
 
   commit-latest-image-tag:
     name: Commit latest image tag
-    runs-on: ubicloud-standard-2-arm
+    runs-on: ubuntu-latest-arm
     needs:
       [test, lint, security, build, security-scan, semantic-release-dry-run]
     if: success() && (github.ref == 'refs/heads/main' || github.event_name == 'workflow_dispatch')
@@ -591,7 +591,7 @@ jobs:
 
   # cleanup:
   #   name: Cleanup Old Images
-  #   runs-on: ubicloud-standard-2-arm
+  #   runs-on: ubuntu-latest-arm
   #   needs: [build, deploy]
   #   if: success() && needs.build.outputs.new_release_published == 'true'
 
@@ -606,7 +606,7 @@ jobs:
 
   semantic-release-publish:
     name: Semantic Release Publish (Trigger release)
-    runs-on: ubicloud-standard-2-arm
+    runs-on: ubuntu-latest-arm
     needs:
       [
         semantic-release-dry-run,
@@ -731,7 +731,7 @@ jobs:
 
   notify:
     name: Deployment Notification
-    runs-on: ubicloud-standard-2-arm
+    runs-on: ubuntu-latest-arm
     needs: [
         test,
         lint,
